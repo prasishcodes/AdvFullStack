@@ -8,19 +8,14 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('courses', function (Blueprint $table) {
-            $table->foreignId('user_id')
-                ->nullable()
-                ->after('id')
-                ->constrained('users')
-                ->cascadeOnDelete();
+        Schema::table('courses', function (Blueprint $table) {$table->foreignId('user_id')->nullable()->after('id')->constrained()->cascadeOnDelete();
         });
     }
 
     public function down(): void
     {
         Schema::table('courses', function (Blueprint $table) {
-            $table->dropConstrainedForeignId('user_id');
+            $table->dropForeign(['user_id']);$table->dropColumn('user_id');
         });
     }
 };

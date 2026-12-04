@@ -1,7 +1,7 @@
-@props(['action', 'label' => 'Delete'])
+@props(['action'])
 
-<form method="POST" action="{{ $action }}" style="display: inline;" onsubmit="return confirm('Are you sure you want to delete this item?');">
+<form action="{{ $action }}" method="POST" style="display:inline;" onsubmit="return confirm('Delete this item?');">
     @csrf
     @method('DELETE')
-    <button type="submit">{{ $label }}</button>
+    <button type="submit">Delete</button>
 </form>
